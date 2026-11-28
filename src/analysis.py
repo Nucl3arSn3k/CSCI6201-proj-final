@@ -43,6 +43,24 @@ def bar_counts(lic: pd.DataFrame) -> pd.DataFrame:
     return lic.groupby(["cell_x", "cell_y"]).size().to_frame("bars_total").reset_index()
 
 
+SHAW_BOX = {"lon_min": -77.034, "lon_max": -77.019,
+            "lat_min": 38.907, "lat_max": 38.916}
+
+
+def shaw_mask(cells: pd.DataFrame) -> pd.Series:
+    # A cell counts as Shaw if its centre falls inside the box
+    lon = (cells["cell_x"] + 0.5) * 0.003
+    lat = (cells["cell_y"] + 0.5) * 0.003
+    return lon.between(SHAW_BOX["lon_min"], SHAW_BOX["lon_max"]) & \
+           lat.between(SHAW_BOX["lat_min"], SHAW_BOX["lat_max"])
+
+
+def shaw_licenses(lic: pd.DataFrame) -> pd.DataFrame:
+    in_box = lic["LONGITUDE"].between(SHAW_BOX["lon_min"], SHAW_BOX["lon_max"]) & \
+             lic["LATITUDE"].between(SHAW_BOX["lat_min"], SHAW_BOX["lat_max"])
+    return lic.loc[in_box]
+
+
 def add_neighbor_sum(counts: pd.DataFrame, col: str) -> pd.DataFrame: #Add <col>_nbr = sum of col over the 8 surrounding cells (smell/litter spills over edges)
     base = counts[["cell_x", "cell_y", col]]
     total = None
@@ -155,14 +173,10 @@ def visualization_filter(df: pd.DataFrame) -> list[str]:
 
 
 def scatter_plot(df: pd.DataFrame) -> None:
-    SHAW_BOX = {"lon_min": -77.034, "lon_max": -77.019,
-                "lat_min": 38.907, "lat_max": 38.916}
-
-
     fig, ax = plt.subplots(figsize=(8,8))
     ax.scatter(df["LONGITUDE"],df["LATITUDE"],s=2,alpha=0.3)
 
-    b = SHAW_BOX
+    b = SHAW_BOX  # shared module-level box (also used by shaw_mask / shaw_licenses)
     in_shaw = df[
         df["LONGITUDE"].between(b["lon_min"], b["lon_max"])
         & df["LATITUDE"].between(b["lat_min"], b["lat_max"])
@@ -263,16 +277,26 @@ def main():
     print("\nCorrelation with sancompcount:")
     print(corr["sancompcount"])
 
-    # Figures 03 and 04 (01 and 02 come from visualization_filter)
-    charting.plot_complaints_by_bar_count(cells, FIGURES_DIR)
-    charting.plot_bars_and_complaints_map(cells, lic, FIGURES_DIR)
+    # --- Shaw: filter AFTER the bar join so neighbour counts still include licenses just outside the box ---
+    in_shaw = shaw_mask(cells)
+    shaw = cells.loc[in_shaw]
+    lic_shaw = shaw_licenses(lic)
+    print(f"\nShaw box: {len(shaw)} of {len(cells)} cells, {len(lic_shaw)} licenses")
+    charting.plot_complaints_by_bar_count(shaw, FIGURES_DIR, "Shaw")
+    charting.plot_bars_and_complaints_map(shaw, lic_shaw, FIGURES_DIR, "Shaw",
+                                          cell_marker=3000, dot_marker=20)
 
-    # Models
-    regression.run_model(cells, regression.BASE_FEATURES, "Old model")
-    regression.run_model(cells, regression.BASE_FEATURES + regression.BAR_FEATURES, "With bars")
+    # --- Whole city ---
+    charting.plot_complaints_by_bar_count(cells, FIGURES_DIR, "DC")
+    charting.plot_bars_and_complaints_map(cells, lic, FIGURES_DIR, "DC")
+    charting.plot_decile_check(cells, FIGURES_DIR)
 
-
-
+    # Models: whole city (80/20 split), then Shaw as a hold-out (train on the rest of DC)
+    regression.run_model(cells, regression.BASE_FEATURES, "DC: old model")
+    regression.run_model(cells, regression.BASE_FEATURES + regression.BAR_FEATURES, "DC: with bars")
+    regression.run_holdout_area(cells, in_shaw, regression.BASE_FEATURES, "Shaw: old model")
+    regression.run_holdout_area(cells, in_shaw, regression.BASE_FEATURES + regression.BAR_FEATURES,
+                                "Shaw: with bars")
 
 
 if __name__ == "__main__":
