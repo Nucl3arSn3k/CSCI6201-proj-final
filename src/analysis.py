@@ -282,12 +282,12 @@ def main():
     shaw = cells.loc[in_shaw]
     lic_shaw = shaw_licenses(lic)
     print(f"\nShaw box: {len(shaw)} of {len(cells)} cells, {len(lic_shaw)} licenses")
-    charting.plot_complaints_by_bar_count(shaw, FIGURES_DIR, "Shaw")
+    #charting.plot_complaints_by_bar_count(shaw, FIGURES_DIR, "Shaw")
     charting.plot_bars_and_complaints_map(shaw, lic_shaw, FIGURES_DIR, "Shaw",
                                           cell_marker=3000, dot_marker=20)
 
     # --- Whole city ---
-    charting.plot_complaints_by_bar_count(cells, FIGURES_DIR, "DC")
+    #charting.plot_complaints_by_bar_count(cells, FIGURES_DIR, "DC")
     charting.plot_bars_and_complaints_map(cells, lic, FIGURES_DIR, "DC")
     charting.plot_decile_check(cells, FIGURES_DIR)
 

@@ -29,41 +29,6 @@ def _style(ax) -> None:
     ax.title.set_color(INK)
 
 
-def plot_complaints_by_bar_count(cells: pd.DataFrame, out_dir: Path, label: str = "DC") -> None:
-    """Box plot: smell-type complaints per cell, grouped by number of licenses in the cell.
-    `label` names the area ("DC" or "Shaw") in the title and file name."""
-    bars = cells["bars_total"].to_numpy()
-    groups = [("0", bars == 0), ("1", bars == 1), ("2-3", (bars >= 2) & (bars <= 3)), ("4+", bars >= 4)]
-    data = [cells.loc[mask, "sancompcount"].to_numpy() for _, mask in groups]
-    labels = [f"{name}\n(n={len(d)} cells)" for (name, _), d in zip(groups, data)]
-
-    print(f"\n=== {label}: complaints per cell by number of licenses in the cell ===")
-    for (name, _), d in zip(groups, data):
-        if len(d) == 0:
-            print(f"{name:>4} licenses: n=   0")
-        else:
-            print(f"{name:>4} licenses: n={len(d):4d}  median={np.median(d):.0f}  mean={d.mean():.1f}")
-
-    fig, ax = plt.subplots(figsize=(8, 5), facecolor=SURFACE)
-    ax.boxplot(
-        data, tick_labels=labels, patch_artist=True, widths=0.5,
-        boxprops={"facecolor": BLUE, "alpha": 0.35, "edgecolor": BLUE, "linewidth": 1.2},
-        medianprops={"color": INK, "linewidth": 2},
-        whiskerprops={"color": BLUE}, capprops={"color": BLUE},
-        flierprops={"marker": "o", "markersize": 3, "markerfacecolor": BLUE,
-                    "markeredgecolor": "none", "alpha": 0.4},
-    )
-    ax.set_title(f"{label}: smell-type 311 requests per cell, by number of alcohol licenses in the cell")
-    ax.set_xlabel("Alcohol licenses in the cell")
-    ax.set_ylabel("Smell-type requests per cell (2025)")
-    ax.grid(axis="y", color=GRID, linewidth=0.8)
-    ax.set_axisbelow(True)
-    _style(ax)
-    fig.tight_layout()
-    path = out_dir / f"03_complaints_by_bar_count_{label.lower()}.png"
-    fig.savefig(path, dpi=160, facecolor=SURFACE)
-    plt.close(fig)
-    print("Saved:", path)
 
 
 def plot_bars_and_complaints_map(cells: pd.DataFrame, lic: pd.DataFrame, out_dir: Path,
