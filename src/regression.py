@@ -31,6 +31,7 @@ def run_model(cells: pd.DataFrame, features: list[str] = BASE_FEATURES, label: s
 
     print(f"\n--- {label}: features = {features} ---")
     print("Test baseline MAE:", mean_absolute_error(y_test, baseline_predictions))
+    print("Test baseline R^2:", r2_score(y_test, baseline_predictions))
     print("Test MAE:", mean_absolute_error(y_test, predictions))
     print("Test R^2:", r2_score(y_test, predictions))
     print("Intercept:", model.intercept_)
@@ -56,6 +57,7 @@ def run_holdout_area(cells: pd.DataFrame, area_mask: pd.Series,
 
     print(f"\n--- {label}: trained on {len(train)} cells, tested on {len(test)} cells ---")
     print("Test baseline MAE:", mean_absolute_error(y_test, baseline_predictions))
+    print("Test baseline R^2:", r2_score(y_test, baseline_predictions))
     print("Test MAE:", mean_absolute_error(y_test, predictions))
     print("Test R^2:", r2_score(y_test, predictions))
     for name, coef in zip(features, model.coef_):
