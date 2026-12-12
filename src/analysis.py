@@ -166,8 +166,8 @@ def visualization_filter(df: pd.DataFrame) -> list[str]:
 
     #print(type(san))
     #same dataframe type
-    scatter_plot(san)
-    plot_top_request_types(swma)
+    #scatter_plot(san)
+    #plot_top_request_types(swma)
 
     return SMELL_TYPES
 
