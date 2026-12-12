@@ -19,3 +19,21 @@ their relationship to bar locations.
 Original or modified:
 The data values are the original, unaltered download. The only change to the file
 is that it was gzip-compressed (311_City_Service_Requests_in_2025.csv.gz).
+
+
+Dataset name:
+Alcohol License Business Locations
+
+Source / organization:
+Government of the District of Columbia (DC Open Data), Alcohol License Buisness Locations
+
+URL:
+https://opendata.dc.gov/datasets/cabe9dcef0b344518c7fae1a3def7de1/about
+Description:
+A list of Alcohol license holders in the District of Columbia.
+Each record holds the license type,applicant, trade name,class, address, zipcode, ward, type of venue
+and storage status, services offered, an expiration date, and latitude and longitude.
+Used here to get locations of alcohol serving venues in the District of Columbia.
+
+Original or modified:
+The data values are the original, unaltered download.
