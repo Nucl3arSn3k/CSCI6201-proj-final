@@ -39,12 +39,12 @@ Using an 80/20 test split citywide, I attempt to find the correlation between al
 - `figures/06_decile_check.png`: Licensed and unlicensed cells. Cells were grouped into 10 bands based on request volume. The bottom panel is a line graph showing that licensed cells are not busier than unlicensed cells within the same band of activity.
 
 ## Install and run instructions
-Clone the repo, make sure you have the required libraries (pandas, matplotlib and scikit-learn),as well as a Python version 3.10 or newer. Then run the following from project root:
+Clone the repo, make sure you have the required libraries (pandas, matplotlib and scikit-learn),as well as a Python version 3.14 or newer. Then run the following from project root:
 
     python src/analysis.py
 
 ## Major files
-Source code is stored under `src` directory,figures under the `figures` dir, and data under the `data` dir. There is `analysis.py` which holds the main method `barclean.py` which handles data cleaning, `charting.py` which handles visualization, and `regression.py` which handles the regression.
+Source code is stored under `src` directory,figures under the `figures` dir, and data under the `data` dir. There should be 2 data files, 311_City_Service_Requests_in_2025.csv.gz and Alcohol_License_Business_Locations.csv. There is `analysis.py` which holds the main method `barclean.py` which handles data cleaning, `charting.py` which handles visualization, and `regression.py` which handles the regression.
 
 The pdf is my report, also included in the repo, as laid out in the example.
 
