@@ -43,6 +43,11 @@ Clone the repo, make sure you have the required libraries (pandas, matplotlib an
 
     python src/analysis.py
 
+## Major files
+Source code is stored under `src` directory,figures under the `figures` dir, and data under the `data` dir. There is `analysis.py` which holds the main method `barclean.py` which handles data cleaning, `charting.py` which handles visualization, and `regression.py` which handles the regression.
+
+The pdf is my report, also included in the repo, as laid out in the example.
+
 ## Next steps for final project
 - **What is working:** All the code is functional, the answers to my resarch questions were not quite what I expected.
 - **Limitations:** Density has confounding factors with regard to bars, so any excess activity caused by the bars can't be cleanly separated from high foot traffic. A license count is a bad proxy for actual bar activity. The main predictor is (non-sanitation) 311 data as well. Shaw is small, at only 15 cells.
