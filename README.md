@@ -44,7 +44,7 @@ Clone the repo, make sure you have the required libraries (pandas, matplotlib an
     python src/analysis.py
 
 ## Next steps for final project
-- **What is working:** The answer is yes for citywide cases via overall request volume: adding overall request volume cuts the MAE from 40.31 to 27.85.
+- **What is working:** All the code is functional, the answers to my resarch questions were not quite what I expected.
 - **Limitations:** Density has confounding factors with regard to bars, so any excess activity caused by the bars can't be cleanly separated from high foot traffic. A license count is a bad proxy for actual bar activity. The main predictor is (non-sanitation) 311 data as well. Shaw is small, at only 15 cells.
 - **Next steps:** Drill down into the 311 complaints and filter by times, for example common busy hours for bars on St. Patrick's Day, to see if the complaints spike around then in a district like Shaw. I could also look at different bar districts in DC.
 
