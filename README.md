@@ -33,14 +33,10 @@ Project is feature complete
 
 Using an 80/20 test split citywide, I attempt to find the correlation between alcohol licenses and sanitation-type 311 complaints. I look into sanitation-type 311 complaints in the Shaw neighborhood specifically as well, training on all other parts of the city and testing on Shaw. I found that volume predicts sanitation-related 311 request volume elsewhere, but bars add very little in terms of accuracy. The correlation is weak between alcohol licenses and 311 complaints and has confounding effects with request density.
 
-In respect to my first question Shaw is inconclusive. From what I can see, the association between alcohol licenses and 311 type complaints is mostly a function of density.
-
-In respect to my second question, the answer is yes for citywide cases, via overall request volume.
-
 ## Figures
-- `figures/04_bars_and_complaints_map_dc.png`: Smell-type 311 requests per cell with alcohol licenses overlaid. This is a heatmap of smell type requests with the color of the affected cells varying from very light blue for a minimal amount of requests, to a very dark blue for a higher amount of requests. The alcohol license holding locations are displayed as orange dots on the map, with a bounding box around the Shaw area.
+- `figures/04_bars_and_complaints_map_dc.png`: Smell-type 311 requests per cell with alcohol licenses overlaid. Heatmap of smell type requests
 - `figures/04_bars_and_complaints_map_shaw.png`: Shaw's 15 cells with locations of license-holders overlaid. This is a close-up look at the 15 cells that make up Shaw.
-- `figures/06_decile_check.png`: Licensed and unlicensed cells. A dot plot with error bars to help split bars from overall levels of activity in the individual grid squares. Cells were grouped into 10 bands based on request volume. The bottom panel is a line graph showing that licensed cells are not busier than unlicensed cells within the same band of activity.
+- `figures/06_decile_check.png`: Licensed and unlicensed cells. Cells were grouped into 10 bands based on request volume. The bottom panel is a line graph showing that licensed cells are not busier than unlicensed cells within the same band of activity.
 
 ## Install and run instructions
 Clone the repo, make sure you have the required libraries (pandas, matplotlib and scikit-learn),as well as a Python version 3.10 or newer. Then run the following from project root:
